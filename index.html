@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test notebook | Vincent Mwendwa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--paper:#EEF3F0;--grid:#DCE6E1;--ink:#16252E;--soft:#4F626C;--line:#B3C4BC;--sheet:#FAFCFB;--pass:#1F7A4D;--fail:#C23B2B;--warn:#A86A0B;--pen:#2250C4;--hi:#FFE878;--hiink:#16252E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11191D;--grid:#1A262B;--ink:#E8F0EC;--soft:#9DB0A8;--line:#344750;--sheet:#172228;--pass:#52C38C;--fail:#FF8070;--warn:#E5B04A;--pen:#8FB2FF;--hi:#5A4F12;--hiink:#FFF3B8;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11191D;--grid:#1A262B;--ink:#E8F0EC;--soft:#9DB0A8;--line:#344750;--sheet:#172228;--pass:#52C38C;--fail:#FF8070;--warn:#E5B04A;--pen:#8FB2FF;--hi:#5A4F12;--hiink:#FFF3B8;color-scheme:dark}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:400 1rem/1.55 "Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:clamp(2.1rem,8vw,3.2rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 .4rem;font-weight:700}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-weight:700}
+.proj{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.proj label{font-size:1.5rem;color:var(--soft)}
+.proj input{font:inherit;font-size:1.7rem;color:var(--pen);background:transparent;border:0;border-bottom:2px dashed var(--line);min-width:0;width:min(100%,16rem);padding:0 .1rem}
+.note{display:inline-block;margin:.9rem 0 1.1rem;padding:.05rem .6rem;background:var(--hi);color:var(--hiink);font-size:1.45rem;transform:rotate(-1.2deg)}
+.sum{background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px;padding:1rem 1.1rem}
+.sum p{margin:0 0 .75rem;font-size:1.12rem}
+.bar{display:flex;height:.7rem;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:transparent}
+.bar i{display:block;height:100%}
+.bar .p{background:var(--pass)}.bar .f{background:var(--fail)}
+.sumrow{display:flex;gap:.75rem;align-items:center;margin-top:.8rem;flex-wrap:wrap}
+.copied{margin:.7rem 0 0;padding:.6rem .7rem;border-left:4px solid var(--pen);background:var(--grid);font-size:.95rem;word-break:break-word}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{cursor:pointer;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:.5rem .9rem;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:.25rem .6rem;font-size:.9rem}
+.link{background:none;border:0;padding:.2rem 0;color:var(--pen);text-decoration:underline;cursor:pointer}
+.link.bad{color:var(--fail)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.tabs{display:flex;gap:1.4rem;margin:1.8rem 0 .8rem;border-bottom:1.5px solid var(--ink)}
+.tab{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1.5px;padding:.4rem .1rem;font-size:1.1rem;font-weight:700;color:var(--soft);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--pen)}
+.tab span{font-weight:400}
+.help{color:var(--soft);margin:.2rem 0 1rem;max-width:38rem}
+.row{background:var(--sheet);border:1.5px solid var(--line);border-left:6px solid var(--line);padding:.85rem 1rem;margin:0 0 .7rem;position:relative}
+.row.pass{border-left-color:var(--pass)}.row.fail{border-left-color:var(--fail)}
+.rt{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
+.id{color:var(--soft);font-size:.9rem}
+.ti{font-weight:700;margin:0;font-size:1.05rem}
+.stamp{flex:none;font-size:1.5rem;line-height:1;padding:.2rem .6rem .3rem;border:2.5px solid currentColor;border-radius:6px;transform:rotate(-6deg);opacity:.95}
+.stamp.pass{color:var(--pass)}.stamp.fail{color:var(--fail)}.stamp.idle{color:var(--soft);border-style:dashed;font-size:1.25rem}
+.stamp.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:rotate(-6deg) scale(1.6);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.stamp.pop{animation:none}}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:.7rem}
+.seg button{background:transparent;border:0;border-right:1.5px solid var(--ink);padding:.35rem .8rem;cursor:pointer;font-weight:700}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row details{margin-top:.55rem}
+.row summary{cursor:pointer;color:var(--pen);width:max-content}
+.steps{white-space:pre-wrap;margin:.4rem 0 .2rem}
+.dl{margin:.5rem 0 0}.dl b{display:block;font-size:.9rem;color:var(--soft);font-weight:700}
+.dl p{margin:0 0 .5rem;white-space:pre-wrap;word-break:break-word}
+.actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;align-items:center}
+.sev{font-size:.9rem;font-weight:700}
+.sev.High{color:var(--fail)}.sev.Medium{color:var(--warn)}.sev.Low{color:var(--soft)}
+.row.High{border-left-color:var(--fail)}.row.Medium{border-left-color:var(--warn)}.row.Low{border-left-color:var(--line)}
+.row.closed{opacity:.72}
+.empty{padding:1rem 0;color:var(--soft);font-size:1.05rem}
+.add{background:transparent;border:1.5px dashed var(--ink);padding:.85rem 1rem;margin:.9rem 0}
+.add>summary{cursor:pointer;font-weight:700}
+.f{display:grid;gap:.15rem;margin-top:.8rem}
+.f label{font-weight:700;font-size:.95rem}
+.f input,.f textarea,.f select{width:100%;background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px;padding:.5rem .6rem}
+.f textarea{min-height:4.6rem;resize:vertical}
+.err{color:var(--fail);margin:.5rem 0 0;min-height:1.2em}
+.foot{margin-top:2.5rem;color:var(--soft);font-size:.95rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Test notebook</h1>
+  <div class="proj hand"><label for="proj">Testing</label><input id="proj" maxlength="60" value="Helpdesk Nexus" aria-label="Name of the project you are testing"></div>
+  <div class="note hand">Run it, break it, write it down.</div>
+
+  <section class="sum" aria-live="polite">
+    <p id="sumText"></p>
+    <div class="bar" id="bar" role="img" aria-label="Progress of checks"></div>
+    <div class="sumrow"><button class="btn small" id="copyBtn">Copy my summary</button></div>
+    <p class="copied" id="copied" hidden></p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabChecks" aria-selected="true" data-tab="checks">Checks <span id="nC"></span></button>
+    <button class="tab" role="tab" id="tabBugs" aria-selected="false" data-tab="bugs">Bugs <span id="nB"></span></button>
+  </div>
+
+  <section id="paneChecks" role="tabpanel" aria-labelledby="tabChecks">
+    <p class="help">A check is one thing you try on purpose. Do it in the app, then mark it Pass or Fail. If it fails, press “Log this bug”.</p>
+    <div id="checkList"></div>
+    <details class="add">
+      <summary>Add a check</summary>
+      <div class="f"><label for="cTitle">What are you checking?</label><input id="cTitle" placeholder="Log in with the wrong password"></div>
+      <div class="f"><label for="cSteps">Steps (one per line)</label><textarea id="cSteps" placeholder="Open the login page&#10;Type a correct email and a wrong password&#10;Press Log in"></textarea></div>
+      <div class="f"><label for="cExp">What should happen?</label><input id="cExp" placeholder="A clear error message, no access"></div>
+      <p class="err" id="cErr"></p>
+      <button class="btn" id="addCheck">Add check</button>
+    </details>
+  </section>
+
+  <section id="paneBugs" role="tabpanel" aria-labelledby="tabBugs" hidden>
+    <p class="help">A good bug report lets someone else repeat the problem in under a minute.</p>
+    <details class="add" id="bugForm">
+      <summary>Write a bug</summary>
+      <div class="f"><label for="bTitle">Short title</label><input id="bTitle" placeholder="Signup accepts an email without @"></div>
+      <div class="f"><label for="bSteps">Steps to repeat it</label><textarea id="bSteps" placeholder="Open signup&#10;Type vince.gmail.com&#10;Press Sign up"></textarea></div>
+      <div class="f"><label for="bExp">What I expected</label><input id="bExp" placeholder="An error message"></div>
+      <div class="f"><label for="bAct">What actually happened</label><input id="bAct" placeholder="The account was created"></div>
+      <div class="f"><label for="bSev">How bad is it?</label>
+        <select id="bSev"><option value="Low">Low: looks off, nothing breaks</option><option value="Medium" selected>Medium: annoying, there is a workaround</option><option value="High">High: the user is blocked</option></select></div>
+      <p class="err" id="bErr"></p>
+      <button class="btn" id="addBug">Save bug</button>
+    </details>
+    <div id="bugList"></div>
+  </section>
+
+  <p class="foot">Everything you write here stays in this browser on this device. Clear your browser data and it goes too.<br>Built by Vincent Mwendwa.</p>
+</div>
+
+<script>
+(function(){
+var KEY="test-notebook-v1";
+function seed(){
+  var c=[
+    ["Sign up with a valid email and password","Open the signup page\nEnter a real email and a strong password\nPress Sign up","Account is created and I land inside the app"],
+    ["Sign up with an email missing the @","Open the signup page\nType vince.gmail.com\nPress Sign up","A clear error and no account is created"],
+    ["Log in with the wrong password","Open the login page\nEnter a correct email and a wrong password\nPress Log in","A clear error message and no access"],
+    ["Create a ticket with a title and description","Log in\nPress New ticket\nFill in title and description\nSave","Ticket shows in the list with status New"],
+    ["Try to create a ticket with an empty title","Press New ticket\nLeave the title empty\nSave","Saving is blocked with a helpful message"],
+    ["Change a ticket’s status and refresh","Open a ticket\nChange status to In progress\nRefresh the page","The new status is still there"],
+    ["Email the support address","Send an email to the support address\nWait for the next check to run","A new ticket appears with my email as the description"],
+    ["Use the app on a phone","Open the live site on a phone\nLog in and create a ticket","Text is readable and buttons are easy to tap"],
+    ["Log out, then press the browser Back button","Log out\nPress Back","Private pages are not shown again"]
+  ];
+  return {project:"Helpdesk Nexus",nextC:c.length+1,nextB:1,bugs:[],checks:c.map(function(x,i){return {id:"TC-"+pad(i+1),title:x[0],steps:x[1],expected:x[2],status:"none"}})};
+}
+function pad(n){return n<10?"0"+n:""+n}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.checks&&o.bugs)return o}}catch(e){}return seed()}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(id){return document.getElementById(id)}
+var openIds={},lastPop=null,tab="checks";
+
+function summaryText(){
+  var t=S.checks.length,run=0,p=0,f=0,i;
+  for(i=0;i<t;i++){var s=S.checks[i].status;if(s!=="none")run++;if(s==="pass")p++;if(s==="fail")f++}
+  var b=S.bugs.length,high=0,closed=0,open=0;
+  for(i=0;i<b;i++){if(S.bugs[i].sev==="High")high++;if(S.bugs[i].status==="retested")closed++;else open++}
+  return {t:t,run:run,p:p,f:f,b:b,high:high,closed:closed,open:open};
+}
+function renderSummary(){
+  var m=summaryText(),txt;
+  if(!m.t)txt="No checks yet. Add your first one below.";
+  else txt="You’ve run "+m.run+" of "+m.t+" checks. "+m.p+" passed, "+m.f+" failed. "+(m.b?m.b+(m.b===1?" bug":" bugs")+" written down, "+m.open+" still open.":"No bugs written down yet.");
+  $("sumText").textContent=txt;
+  var w=m.t||1;
+  $("bar").innerHTML='<i class="p" style="width:'+(m.p/w*100)+'%"></i><i class="f" style="width:'+(m.f/w*100)+'%"></i>';
+  $("nC").textContent="("+m.t+")";$("nB").textContent="("+m.b+")";
+}
+function renderChecks(){
+  var h="";
+  if(!S.checks.length)h='<p class="empty">Nothing to check yet. Add the first thing you want to try.</p>';
+  S.checks.forEach(function(c){
+    var st=c.status,stamp=st==="pass"?'<span class="stamp hand pass'+(lastPop===c.id?' pop':'')+'">passed</span>':st==="fail"?'<span class="stamp hand fail'+(lastPop===c.id?' pop':'')+'">failed</span>':'<span class="stamp hand idle">not run</span>';
+    h+='<article class="row '+(st==="none"?"":st)+'" data-id="'+esc(c.id)+'">'+
+      '<div class="rt"><div><div class="id">'+esc(c.id)+'</div><p class="ti">'+esc(c.title)+'</p></div>'+stamp+'</div>'+
+      '<details data-open="'+esc(c.id)+'"'+(openIds[c.id]?" open":"")+'><summary>Steps and what should happen</summary>'+
+      '<div class="dl"><b>Steps</b><p>'+esc(c.steps||"No steps written yet.")+'</p><b>Should happen</b><p>'+esc(c.expected||"Not written yet.")+'</p></div></details>'+
+      '<div class="seg" role="group" aria-label="Result for '+esc(c.id)+'">'+
+      ['none:Not run','pass:Pass','fail:Fail'].map(function(o){var a=o.split(":");return '<button data-set="'+a[0]+'" data-id="'+esc(c.id)+'" aria-pressed="'+(st===a[0])+'">'+a[1]+'</button>'}).join("")+'</div>'+
+      '<div class="actions">'+(st==="fail"?'<button class="btn small" data-log="'+esc(c.id)+'">Log this bug</button>':'')+'<button class="link bad" data-delc="'+esc(c.id)+'">Remove check</button></div></article>';
+  });
+  $("checkList").innerHTML=h;
+}
+var STATUS={new:"New",fixed:"Fixed, needs a retest",retested:"Retested and closed"};
+function renderBugs(){
+  var h="";
+  if(!S.bugs.length)h='<p class="empty">No bugs yet. That’s fine until you’ve tested something. When a check fails, log it here.</p>';
+  S.bugs.forEach(function(b){
+    var next=b.status==="new"?'<button class="btn small" data-adv="'+esc(b.id)+'">Mark fixed</button>':b.status==="fixed"?'<button class="btn small" data-adv="'+esc(b.id)+'">Mark retested</button>':"";
+    h+='<article class="row '+esc(b.sev)+(b.status==="retested"?" closed":"")+'">'+
+      '<div class="rt"><div><div class="id">'+esc(b.id)+', found '+esc(b.date)+'</div><p class="ti">'+esc(b.title)+'</p></div><span class="sev '+esc(b.sev)+'">'+esc(b.sev)+'</span></div>'+
+      '<div class="dl"><b>Steps to repeat</b><p>'+esc(b.steps||"Not written")+'</p><b>Expected</b><p>'+esc(b.expected||"Not written")+'</p><b>Actually happened</b><p>'+esc(b.actual||"Not written")+'</p><b>Status</b><p>'+STATUS[b.status]+'</p></div>'+
+      '<div class="actions">'+next+'<button class="link bad" data-delb="'+esc(b.id)+'">Remove bug</button></div></article>';
+  });
+  $("bugList").innerHTML=h;
+}
+function renderAll(){renderSummary();renderChecks();renderBugs()}
+function setTab(t){
+  tab=t;
+  $("paneChecks").hidden=t!=="checks";$("paneBugs").hidden=t!=="bugs";
+  $("tabChecks").setAttribute("aria-selected",t==="checks");$("tabBugs").setAttribute("aria-selected",t==="bugs");
+}
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.dataset&&d.dataset.open)openIds[d.dataset.open]=d.open},true);
+document.addEventListener("click",function(e){
+  var el=e.target.closest("button");if(!el)return;
+  var d=el.dataset;
+  if(d.tab){setTab(d.tab);return}
+  if(d.set){var c=S.checks.filter(function(x){return x.id===d.id})[0];if(c){c.status=d.set;lastPop=d.set==="none"?null:c.id;save();renderAll()}return}
+  if(d.delc){if(confirm("Remove this check?")){S.checks=S.checks.filter(function(x){return x.id!==d.delc});save();renderAll()}return}
+  if(d.delb){if(confirm("Remove this bug?")){S.bugs=S.bugs.filter(function(x){return x.id!==d.delb});save();renderAll()}return}
+  if(d.adv){var b=S.bugs.filter(function(x){return x.id===d.adv})[0];if(b){b.status=b.status==="new"?"fixed":"retested";save();renderAll()}return}
+  if(d.log){
+    var c2=S.checks.filter(function(x){return x.id===d.log})[0];if(!c2)return;
+    setTab("bugs");$("bugForm").open=true;
+    $("bTitle").value=c2.title+" fails";$("bSteps").value=c2.steps||"";$("bExp").value=c2.expected||"";$("bAct").value="";
+    $("bugForm").scrollIntoView({behavior:"smooth",block:"start"});$("bAct").focus();return;
+  }
+});
+$("addCheck").addEventListener("click",function(){
+  var t=$("cTitle").value.trim();
+  if(!t){$("cErr").textContent="Write what you are checking first.";$("cTitle").focus();return}
+  $("cErr").textContent="";
+  S.checks.push({id:"TC-"+pad(S.nextC++),title:t,steps:$("cSteps").value.trim(),expected:$("cExp").value.trim(),status:"none"});
+  $("cTitle").value="";$("cSteps").value="";$("cExp").value="";
+  save();renderAll();
+});
+$("addBug").addEventListener("click",function(){
+  var t=$("bTitle").value.trim();
+  if(!t){$("bErr").textContent="Give the bug a short title first.";$("bTitle").focus();return}
+  $("bErr").textContent="";
+  var dt=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  S.bugs.unshift({id:"BUG-"+pad(S.nextB++),title:t,steps:$("bSteps").value.trim(),expected:$("bExp").value.trim(),actual:$("bAct").value.trim(),sev:$("bSev").value,status:"new",date:dt});
+  ["bTitle","bSteps","bExp","bAct"].forEach(function(i){$(i).value=""});
+  $("bugForm").open=false;save();renderAll();
+});
+$("proj").addEventListener("input",function(){S.project=this.value;save()});
+$("proj").value=S.project||"Helpdesk Nexus";
+$("copyBtn").addEventListener("click",function(){
+  var m=summaryText(),name=($("proj").value||"My project").trim();
+  var txt=name+" test run: "+m.t+" checks, "+m.run+" run ("+m.p+" passed, "+m.f+" failed). "+m.b+" bugs logged ("+m.high+" high), "+m.closed+" retested and closed.";
+  var box=$("copied");box.hidden=false;box.textContent=txt;
+  try{navigator.clipboard.writeText(txt).then(function(){box.textContent=txt+" (Copied)"},function(){})}catch(e){}
+});
+renderAll();
+})();
+</script>
+</body>
+</html>
